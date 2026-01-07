@@ -1,0 +1,35 @@
+# Environment
+.env
+.env.local
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Docker volumes (données sensibles)
+docker/mysql/
+docker/wordpress/wp-content/uploads/
+docker/wordpress/wp-config.php
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Backups
+*.sql
+*.sql.gz
+*.bak
+
+# Logs
+logs/*.log
+!logs/.gitkeep

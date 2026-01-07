@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tna_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: tna_root_2026
+      MYSQL_DATABASE: tna_wordpress
+      MYSQL_USER: tna_user
+      MYSQL_PASSWORD: tna_pass_2026
+    volumes:
+      - ./docker/mysql:/var/lib/mysql
+    ports:
+      - "3308:3306"
+    networks:
+      - tna_network
+
+  wordpress:
+    image: wordpress:latest
+    container_name: tna_wordpress
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_NAME: tna_wordpress
+      WORDPRESS_DB_USER: tna_user
+      WORDPRESS_DB_PASSWORD: tna_pass_2026
+    volumes:
+      - ./docker/wordpress:/var/www/html
+    ports:
+      - "8082:80"
+    networks:
+      - tna_network
+
+  adminer:
+    image: adminer:latest
+    container_name: tna_adminer
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    ports:
+      - "8083:8080"
+    networks:
+      - tna_network
+
+networks:
+  tna_network:
+    driver: bridge
